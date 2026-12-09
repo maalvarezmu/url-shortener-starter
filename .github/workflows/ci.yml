@@ -36,26 +36,15 @@ jobs:
         run: pip-audit -r app/frontend/requirements.txt
 
   build:
-    name: Construir (instalar e importar)
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Instalar dependencias del backend
-        run: pip install -r app/backend/requirements.txt
-      - name: Verificar que el backend importa
-        working-directory: app/backend
-        env:
-          DB_PASSWORD: ci-dummy
-          SHARED_SECRET: ci-dummy
-        run: python -c "import main; print('backend OK')"
-      - name: Instalar dependencias del frontend
-        run: pip install -r app/frontend/requirements.txt
-      - name: Verificar que el frontend importa
-        working-directory: app/frontend
-        env:
-          SHARED_SECRET: ci-dummy
-          BACKEND_URL: http://backend.invalid
-        run: python -c "import main; print('frontend OK')"
+      - name: Instalar pack (buildpacks CLI)
+        run: |
+          curl -sSL "https://github.com/buildpacks/pack/releases/download/v0.40.7/pack-v0.40.7-linux.tgz" \
+            | sudo tar -C /usr/local/bin/ --no-same-owner -xzv pack
+      - name: Construir imagen del backend con buildpacks
+        run: pack build backend-ci --path app/backend --builder gcr.io/buildpacks/builder:google-22
+      - name: Construir imagen del frontend con buildpacks
+        run: pack build frontend-ci --path app/frontend --builder gcr.io/buildpacks/builder:google-22
