@@ -8,3 +8,6 @@ __pycache__/
 *.tfstate.*
 .pytest_cache/
 .ruff_cache/
+.terraform.lock.hcl
+.build/
+crash.log
