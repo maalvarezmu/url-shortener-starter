@@ -47,7 +47,8 @@ resource "google_project_iam_member" "backend_sql_client" {
 resource "google_cloud_run_v2_service" "backend" {
   name     = "backend"
   location = var.region
-
+  deletion_protection = false
+  
   template {
     service_account = google_service_account.backend.email
 
@@ -117,7 +118,8 @@ resource "google_cloud_run_v2_service" "backend" {
 resource "google_cloud_run_v2_service" "frontend" {
   name     = "frontend"
   location = var.region
-
+  deletion_protection = false
+  
   template {
     service_account = google_service_account.frontend.email
 
