@@ -1,5 +1,3 @@
-# Salidas utiles tras el despliegue.
-
 output "frontend_url" {
   description = "URL publica del frontend (va en ENTREGA.yaml)"
   value       = google_cloud_run_v2_service.frontend.uri
