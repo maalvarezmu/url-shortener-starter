@@ -1,0 +1,4 @@
+# Plantilla de variables de Terraform.
+# Copia este archivo como terraform.tfvars y pon tus valores reales:
+project_id = "mi-proyecto-123"
+region     = "us-central1"
